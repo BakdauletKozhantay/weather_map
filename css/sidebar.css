@@ -23,25 +23,169 @@
 
 .sidebar__content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   height: 100%;
-  padding: 22px;
+  padding: 20px;
   overflow-y: auto;
 }
 
 .sidebar__header {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sidebar__header h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* Тут начинается моя стихия */
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.panel
+.sidebar-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.panel h3,
+.sidebar-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.panel__label{
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8em;
+  opacity: 0.7;
+}
+
+.panel__muted {
+  margin: 8px 0 0;
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.currency-widget {
+  display: grid;
+  gap: 12px;
+}
+
+.currency-widget label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.currency-widget input,
+.currency-widget select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.currency-widget input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.currency-widget input:focus,
+.currency-widget select:focus {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.currency-widget__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 28px;
+  left: 49px;
+  right: 400px;
+  max-width: none;
+}
+
+
+
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+.sidebar-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-card h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.weather-card__info {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.sidebar__header h2 {
-  font-size: 1.6rem;
+.weather-card__temp {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
 }
+
+.weather-card__meta {
+  text-align: right;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
 
 .weather-card h3 {
   font-size: 1.4rem;
@@ -75,3 +219,114 @@
     transform: translateX(calc(100% - 76px));
   }
 }
+
+/*  */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: min(380px, 100%);
+  }
+
+  .sidebar__content {
+    padding: 18px;
+  }
+
+  .weather-card__temp {
+    font-size: 28px;
+  }
+
+  .map-overlay {
+     .map-overlay {
+    left: 20px;
+    right: 20px;
+    top: 20px;
+  }
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    max-width: 100%;
+    right: 0;
+    left: 0;
+  }
+
+  .sidebar__content {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .sidebar__header h2 {
+    font-size: 20px;
+  }
+
+  .panel,
+  .sidebar-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .weather-card__info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .weather-card__meta {
+    text-align: left;
+  }
+
+  .weather-card__temp {
+    font-size: 26px;
+  }
+
+  .currency-widget__row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar__content {
+    padding: 14px;
+  }
+
+  .sidebar__header {
+    align-items: center;
+  }
+
+  .sidebar__header h2 {
+    font-size: 18px;
+  }
+
+  .eyebrow,
+  .panel__label {
+    font-size: 11px;
+  }
+
+  .panel h3,
+  .sidebar-card h3 {
+    font-size: 16px;
+  }
+
+  .weather-card__temp {
+    font-size: 24px;
+  }
+
+  .currency-widget input,
+  .currency-widget select {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+/*  */
